@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" role="img">
+  <title>Churros da Praça</title>
+  <rect width="512" height="512" rx="112" fill="#24160E"/>
+  <circle cx="256" cy="256" r="168" fill="#3E2517" stroke="#E8A85A" stroke-width="14" vector-effect="non-scaling-stroke"/>
+  <path d="M256 124L286 196L364 188L312 248L364 308L286 300L256 372L226 300L148 308L200 248L148 188L226 196L256 124Z" fill="#E8A85A"/>
+  <circle cx="256" cy="248" r="34" fill="#24160E"/>
+</svg>

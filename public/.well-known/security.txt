@@ -1,0 +1,4 @@
+Contact: mailto:privacidade@churrosdapraca.com.br
+Expires: 2027-12-11T23:59:59.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://cupom-fidelidade.ignicaov.workers.dev/.well-known/security.txt

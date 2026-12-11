@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import "./system_scrollbars_and_dropdowns.css";
+
+body {
+  margin: 0;
+  background-color: #180d07;
+  color: #1f140e;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1f140e !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-poster {
+    display: block !important;
+    position: static !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    border-color: #d6c5b3 !important;
+  }
+}
