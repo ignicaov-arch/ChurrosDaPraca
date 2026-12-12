@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
+  formatBirthDateInput,
   formatBrPhoneInput,
   formatBrlCents,
   formatDatePtBr,
+  isValidBrBirthDate,
   maskBrPhone,
   maskCustomerName
 } from '../../src/shared/formatters';
@@ -75,6 +77,10 @@ describe('Contratos de Borda HTTP, CORS, Magic Bytes & Formatadores', () => {
     expect(maskBrPhone('31988887777')).toBe('(31) *****-7777');
     expect(maskCustomerName('João')).toBe('João');
     expect(formatDatePtBr('2026-12-11T23:00:00Z')).toMatch(/\d{2}\/\d{2}/);
+    expect(formatBirthDateInput('1502')).toBe('15/02');
+    expect(formatBirthDateInput('15021995')).toBe('15/02/1995');
+    expect(isValidBrBirthDate('15/02/1995')).toBe(true);
+    expect(isValidBrBirthDate('31/02/2000')).toBe(false);
   });
 
   it('cobre filtros de busca admin, duplicidade de telefone, limites de pontos e auth 401', async () => {
@@ -109,8 +115,7 @@ describe('Contratos de Borda HTTP, CORS, Magic Bytes & Formatadores', () => {
       }),
       env
     );
-    expect(regDup.status).toBe(200);
-    expect(((await regDup.json()) as { alreadyRegistered: boolean }).alreadyRegistered).toBe(true);
+    expect(regDup.status).toBe(409);
 
     const notFoundLook = await app.fetch(
       new Request('https://cupom-fidelidade.test/api/customers/lookup', {

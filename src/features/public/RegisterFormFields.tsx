@@ -1,4 +1,4 @@
-import { formatBrPhoneInput } from '../../shared/formatters';
+import { formatBirthDateInput, formatBrPhoneInput } from '../../shared/formatters';
 
 interface RegisterFormFieldsProps {
   name: string;
@@ -74,16 +74,16 @@ export function RegisterFormFields({
 
       <div>
         <label htmlFor="reg-bday" className="mb-1 block text-xs font-semibold text-[#4A3528]">
-          Dia e mês de aniversário (opcional)
+          Data de nascimento (opcional)
         </label>
         <input
           id="reg-bday"
           type="text"
           inputMode="numeric"
-          maxLength={5}
+          maxLength={10}
           value={birthDayMonth}
-          onChange={(e) => onBirthChange(e.target.value)}
-          placeholder="DD/MM"
+          onChange={(e) => onBirthChange(formatBirthDateInput(e.target.value))}
+          placeholder="DD/MM/AAAA"
           className="min-h-[48px] w-full rounded-xl border border-[#24160E]/20 bg-white px-3.5 text-base text-[#1F140E] focus:border-[#B45309] focus:outline-none"
         />
       </div>

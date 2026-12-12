@@ -14,6 +14,11 @@ export interface PublicProgramConfig {
   allowPublicRegistration: boolean;
   accentTheme: string;
   heroImageKey: string;
+  logoImageKey: string;
+  primaryColor: string;
+  surfaceDarkColor: string;
+  qrStepsText: string;
+  qrPosterFooter: string;
   dpoEmail: string;
   qrPublicUrl: string;
 }
@@ -57,6 +62,7 @@ export interface AdminCustomerDto {
   loyaltyCode: string;
   name: string;
   phoneMasked: string;
+  phoneFormatted: string;
   birthDayMonth: string | null;
   pointsBalance: number;
   lifetimePoints: number;

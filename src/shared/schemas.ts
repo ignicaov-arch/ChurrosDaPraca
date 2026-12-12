@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { isValidBrBirthDate } from './formatters';
 
 const cleanText = (min: number, max: number) =>
   z.string().trim().min(min).max(max).transform((v) => v.normalize('NFC'));
@@ -10,7 +11,9 @@ export const RegisterCustomerSchema = z
     birthDayMonth: z
       .string()
       .trim()
-      .regex(/^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])$/, 'Formato DD/MM inválido')
+      .refine((v) => v === '' || isValidBrBirthDate(v), {
+        message: 'Informe uma data válida no formato DD/MM/AAAA.'
+      })
       .optional()
       .or(z.literal('')),
     acceptedPrivacy: z.literal(true, {
@@ -76,6 +79,10 @@ export const UpdateSettingsSchema = z
     reaisPerPointCents: z.number().int().min(100).max(100000),
     maxPointsPerTx: z.number().int().min(1).max(500),
     allowPublicRegistration: z.boolean(),
+    primaryColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'Cor principal inválida'),
+    surfaceDarkColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'Cor escura inválida'),
+    qrStepsText: cleanText(4, 140),
+    qrPosterFooter: cleanText(2, 140),
     dpoEmail: z.string().trim().email().max(120)
   })
   .strict();

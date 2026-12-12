@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { installGlobalTactileAudio } from './shared/audio/appleTactileSound';
 import './styles/global.css';
 
 const RELOAD_KEY = 'churros_chunk_reload_ts';
@@ -18,6 +19,7 @@ function installChunkErrorRecovery(): void {
 }
 
 installChunkErrorRecovery();
+installGlobalTactileAudio();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

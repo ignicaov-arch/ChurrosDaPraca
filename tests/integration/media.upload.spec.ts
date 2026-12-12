@@ -60,5 +60,29 @@ describe('Upload de Mídia R2 & Magic Bytes', () => {
       env
     );
     expect(traversal.status).toBe(404);
+
+    const logoForm = new FormData();
+    logoForm.append('file', new File([VALID_PNG_BYTES], 'logo.png', { type: 'image/png' }));
+    logoForm.append('target', 'logo');
+    const logoRes = await app.fetch(
+      new Request('https://cupom-fidelidade.test/cupom/api/admin/media/upload', {
+        method: 'POST',
+        headers: { cookie, 'x-csrf-token': csrfToken },
+        body: logoForm
+      }),
+      env
+    );
+    expect(logoRes.status).toBe(201);
+    const logoJson = (await logoRes.json()) as { logoImageKey: string };
+    expect(logoJson.logoImageKey).toContain('backgrounds/');
+
+    const resetLogo = await app.fetch(
+      new Request('https://cupom-fidelidade.test/cupom/api/admin/media/logo', {
+        method: 'DELETE',
+        headers: { cookie, 'x-csrf-token': csrfToken }
+      }),
+      env
+    );
+    expect(resetLogo.status).toBe(200);
   });
 });

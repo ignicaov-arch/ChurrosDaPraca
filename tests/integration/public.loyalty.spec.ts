@@ -16,7 +16,7 @@ describe('Fluxos Públicos QR Code & LGPD (D1 + KV reais)', () => {
         body: JSON.stringify({
           name: 'Maria Clara',
           phone: '(31) 98888-7766',
-          birthDayMonth: '15/08',
+          birthDayMonth: '15/02/1995',
           acceptedPrivacy: true
         })
       }),
@@ -103,8 +103,22 @@ describe('Fluxos Públicos QR Code & LGPD (D1 + KV reais)', () => {
       }),
       env
     );
+    const r3 = await app.fetch(
+      new Request('https://cupom-fidelidade.test/api/customers/register', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: 'Ana',
+          phone: '31988881112',
+          birthDayMonth: '31/02/2000',
+          acceptedPrivacy: true
+        })
+      }),
+      env
+    );
     expect(r1.status).toBe(400);
     expect(r2.status).toBe(400);
+    expect(r3.status).toBe(400);
   });
 
   it('executa exportação e anonimização LGPD Art. 18 do titular', async () => {

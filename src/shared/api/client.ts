@@ -108,14 +108,23 @@ export const adminApi = {
       headers: { 'X-CSRF-Token': csrf },
       body: JSON.stringify(payload)
     }),
-  uploadHeroImage: (file: File, csrf: string) => {
+  uploadMedia: (file: File, target: 'hero' | 'logo', csrf: string) => {
     const fd = new FormData();
     fd.append('file', file);
-    return requestJson<{ heroImageKey: string; mime: string }>(`${API_BASE}/admin/media/upload`, {
-      method: 'POST',
-      headers: { 'X-CSRF-Token': csrf },
-      body: fd
-    });
+    fd.append('target', target);
+    return requestJson<{ heroImageKey?: string; logoImageKey?: string; mime: string }>(
+      `${API_BASE}/admin/media/upload`,
+      {
+        method: 'POST',
+        headers: { 'X-CSRF-Token': csrf },
+        body: fd
+      }
+    );
   },
+  resetLogo: (csrf: string) =>
+    requestJson<{ logoImageKey: string }>(`${API_BASE}/admin/media/logo`, {
+      method: 'DELETE',
+      headers: { 'X-CSRF-Token': csrf }
+    }),
   getAuditLogs: () => requestJson<{ logs: AuditLogDto[] }>(`${API_BASE}/admin/audit-logs`)
 };

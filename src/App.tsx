@@ -23,6 +23,11 @@ const DEFAULT_CONFIG: PublicProgramConfig = {
   allowPublicRegistration: true,
   accentTheme: 'burnt-amber',
   heroImageKey: 'defaults/churros-hero.webp',
+  logoImageKey: '',
+  primaryColor: '#B45309',
+  surfaceDarkColor: '#24160E',
+  qrStepsText: '1. Escaneie   2. Receba seu número   3. Acumule no balcão',
+  qrPosterFooter: 'Apresente seu número no balcão a cada compra.',
   dpoEmail: 'privacidade@churrosdapraca.com.br',
   qrPublicUrl: 'https://igshub.com.br/cupom?balcao=1'
 };
@@ -49,7 +54,7 @@ export function App() {
   const isPrivacy = path === '/cupom/privacidade' || path === '/privacidade';
 
   return (
-    <HeroBackdrop config={config} onNavigate={navigate}>
+    <HeroBackdrop config={config} isAdmin={isAdmin} onNavigate={navigate}>
       {isAdmin ? (
         <Suspense
           fallback={

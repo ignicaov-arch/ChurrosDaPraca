@@ -83,6 +83,10 @@ describe('Blindagem Super Admin, CSRF, Rate Limit, Webroot & CSV', () => {
           reaisPerPointCents: 1500,
           maxPointsPerTx: 40,
           allowPublicRegistration: true,
+          primaryColor: '#9A3412',
+          surfaceDarkColor: '#1C1917',
+          qrStepsText: '1. Leia   2. Cadastre   3. Ganhe',
+          qrPosterFooter: 'Válido no balcão',
           dpoEmail: 'privacidade@churros.test'
         })
       }),

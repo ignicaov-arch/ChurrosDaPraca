@@ -3,6 +3,7 @@ import { appendAuditLog, listRecentAuditLogs } from '../../infra/d1.audit.repo';
 import {
   getProgramSettings,
   updateHeroImageKey,
+  updateLogoImageKey,
   updateProgramSettings
 } from '../../infra/d1.settings.repo';
 import type { WorkerEnv } from '../../infra/env';
@@ -44,6 +45,9 @@ adminSettingsRoutes.put('/settings', async (c) => {
 adminSettingsRoutes.post('/media/upload', async (c) => {
   const formData = await c.req.formData().catch(() => null);
   const file = formData?.get('file');
+  const rawTarget = formData?.get('target');
+  const target = rawTarget === 'logo' ? 'logo' : 'hero';
+
   if (!file || typeof file === 'string') {
     return c.json({ error: 'Envie um arquivo de imagem no campo file.' }, 400);
   }
@@ -54,17 +58,38 @@ adminSettingsRoutes.post('/media/upload', async (c) => {
     return c.json({ error: uploaded.error }, uploaded.status);
   }
 
-  await updateHeroImageKey(c.env.DB, uploaded.key);
+  if (target === 'logo') {
+    await updateLogoImageKey(c.env.DB, uploaded.key);
+  } else {
+    await updateHeroImageKey(c.env.DB, uploaded.key);
+  }
   await invalidatePublicConfig(c.env.LOYALTY_KV);
 
   await appendAuditLog(c.env.DB, {
-    action: 'ADMIN_HERO_IMAGE_UPDATED',
+    action: target === 'logo' ? 'ADMIN_LOGO_IMAGE_UPDATED' : 'ADMIN_HERO_IMAGE_UPDATED',
     actor: 'super-admin',
     targetRef: uploaded.key,
     ipHash: await getIpHash(c)
   });
 
-  return c.json({ heroImageKey: uploaded.key, mime: uploaded.mime }, 201);
+  return c.json(
+    target === 'logo'
+      ? { logoImageKey: uploaded.key, mime: uploaded.mime }
+      : { heroImageKey: uploaded.key, mime: uploaded.mime },
+    201
+  );
+});
+
+adminSettingsRoutes.delete('/media/logo', async (c) => {
+  await updateLogoImageKey(c.env.DB, '');
+  await invalidatePublicConfig(c.env.LOYALTY_KV);
+  await appendAuditLog(c.env.DB, {
+    action: 'ADMIN_LOGO_IMAGE_UPDATED',
+    actor: 'super-admin',
+    targetRef: 'default-icon',
+    ipHash: await getIpHash(c)
+  });
+  return c.json({ logoImageKey: '' });
 });
 
 adminSettingsRoutes.get('/audit-logs', async (c) => {

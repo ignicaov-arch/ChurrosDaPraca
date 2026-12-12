@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { adminApi, ApiError } from '../../shared/api/client';
+import { playTactileSuccess } from '../../shared/audio/appleTactileSound';
 import { formatBrlCents } from '../../shared/formatters';
 import { GiftStampIcon } from '../../shared/icons/ChurrosIcons';
 import type { AdminCustomerDto, PublicProgramConfig } from '../../shared/types';
@@ -11,12 +12,7 @@ interface CustomerAwardPanelProps {
   onUpdated: (id: string) => Promise<void>;
 }
 
-export function CustomerAwardPanel({
-  customer,
-  config,
-  csrfToken,
-  onUpdated
-}: CustomerAwardPanelProps) {
+export function CustomerAwardPanel({ customer, config, csrfToken, onUpdated }: CustomerAwardPanelProps) {
   const [mode, setMode] = useState<'points' | 'purchase_value'>('points');
   const [purchaseReais, setPurchaseReais] = useState('');
   const [customPoints, setCustomPoints] = useState('');
@@ -45,6 +41,7 @@ export function CustomerAwardPanel({
 
       const res = await adminApi.awardPoints(customer.id, payload, csrfToken);
       await onUpdated(customer.id);
+      playTactileSuccess();
       setCustomPoints('');
       setPurchaseReais('');
       setNote('');
@@ -62,6 +59,7 @@ export function CustomerAwardPanel({
     try {
       const res = await adminApi.redeemReward(customer.id, note.trim(), csrfToken);
       await onUpdated(customer.id);
+      playTactileSuccess();
       setNote('');
       setFeedback({ type: 'ok', text: `Bônus resgatado! Recibo: ${res.receiptCode}` });
     } catch (err) {
@@ -73,36 +71,41 @@ export function CustomerAwardPanel({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#24160E] p-4 text-[#FAF6F2]">
-        <div>
+      <div style={{ backgroundColor: config.surfaceDarkColor }} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4 text-[#FAF6F2]">
+        <div className="min-w-0">
           <p className="text-xs text-[#E8A85A]">Cartão #{customer.loyaltyCode}</p>
           <h2 className="text-xl font-bold">{customer.name}</h2>
-          <p className="text-xs text-[#E7D8C9]">{customer.phoneMasked}</p>
+          <p className="text-xs text-[#E7D8C9]">{customer.phoneFormatted || customer.phoneMasked}</p>
+          <p className="text-xs text-[#E7D8C9]">Aniversário: {customer.birthDayMonth || 'Não informado'}</p>
         </div>
         <div className="text-right">
-          <p className="text-2xl font-bold text-[#E8A85A]">
-            {customer.pointsBalance} / {config.pointsRequired}
-          </p>
+          <p className="text-2xl font-bold text-[#E8A85A]">{customer.pointsBalance} / {config.pointsRequired}</p>
           <p className="text-xs text-[#E7D8C9]">Resgates: {customer.totalRedemptions}</p>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {[1, 2, 3, 5].map((pts) => (
-          <button
-            key={pts}
-            type="button"
-            disabled={busy}
-            onClick={() => handleAward(pts)}
-            className="min-h-[48px] rounded-xl bg-[#B45309] text-sm font-bold text-white hover:bg-[#92400E] disabled:opacity-60 cursor-pointer"
-          >
-            +{pts} {pts === 1 ? 'ponto' : 'pontos'}
-          </button>
-        ))}
+      <div className="space-y-2">
+        <p className="text-xs font-medium text-[#5E473A]">
+          Um clique e a quantidade de pontos já está atualizada.
+        </p>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {[1, 2, 3, 5].map((pts) => (
+            <button
+              key={pts}
+              type="button"
+              disabled={busy}
+              onClick={() => handleAward(pts)}
+              style={{ backgroundColor: config.primaryColor }}
+              className="min-h-[48px] rounded-xl text-sm font-bold text-white hover:opacity-95 disabled:opacity-60 cursor-pointer"
+            >
+              +{pts} {pts === 1 ? 'ponto' : 'pontos'}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="rounded-2xl bg-[#FAF6F2] p-4 border border-[#24160E]/10 space-y-3">
-        <div className="flex gap-2 text-xs font-semibold">
+        <div className="flex flex-wrap gap-2 text-xs font-semibold">
           <button
             type="button"
             onClick={() => setMode('points')}
@@ -175,14 +178,7 @@ export function CustomerAwardPanel({
       </button>
 
       {feedback && (
-        <p
-          role="status"
-          className={`rounded-xl px-3.5 py-2.5 text-xs font-semibold ${
-            feedback.type === 'ok'
-              ? 'bg-emerald-50 text-emerald-900 border border-emerald-200'
-              : 'bg-red-50 text-red-900 border border-red-200'
-          }`}
-        >
+        <p role="status" className={`rounded-xl px-3.5 py-2.5 text-xs font-semibold ${feedback.type === 'ok' ? 'bg-emerald-50 text-emerald-900 border border-emerald-200' : 'bg-red-50 text-red-900 border border-red-200'}`}>
           {feedback.text}
         </p>
       )}

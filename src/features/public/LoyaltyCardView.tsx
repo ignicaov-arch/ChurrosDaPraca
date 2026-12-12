@@ -1,7 +1,6 @@
-import { useState } from 'react';
 import { publicApi } from '../../shared/api/client';
 import { formatDatePtBr } from '../../shared/formatters';
-import { ChurrosStarIcon, CopyCheckIcon, GiftStampIcon } from '../../shared/icons/ChurrosIcons';
+import { ChurrosStarIcon, GiftStampIcon } from '../../shared/icons/ChurrosIcons';
 import type { CustomerCardDto, PublicProgramConfig } from '../../shared/types';
 
 interface LoyaltyCardViewProps {
@@ -11,44 +10,8 @@ interface LoyaltyCardViewProps {
 }
 
 export function LoyaltyCardView({ card, config, onResetSession }: LoyaltyCardViewProps) {
-  const [copied, setCopied] = useState(false);
-  const [confirmDelete, setConfirmDelete] = useState(false);
-  const [busy, setBusy] = useState(false);
-
   const stampsCount = Math.min(card.pointsRequired, 12);
   const filledStamps = Math.min(card.pointsBalance, stampsCount);
-
-  async function handleCopy() {
-    await navigator.clipboard.writeText(`#${card.loyaltyCode}`).catch(() => {});
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }
-
-  async function handleExport() {
-    setBusy(true);
-    try {
-      const data = await publicApi.exportMe();
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `fidelidade-${card.loyaltyCode}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function handleDeleteAccount() {
-    setBusy(true);
-    try {
-      await publicApi.deleteMe();
-      onResetSession();
-    } finally {
-      setBusy(false);
-    }
-  }
 
   async function handleSwitch() {
     await publicApi.logout().catch(() => {});
@@ -73,21 +36,12 @@ export function LoyaltyCardView({ card, config, onResetSession }: LoyaltyCardVie
         </button>
       </div>
 
-      <div className="mt-4 rounded-2xl bg-[#24160E] p-5 text-[#FAF6F2]">
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <p className="text-xs text-[#E8A85A]">Número de Fidelidade</p>
-            <p className="mt-0.5 text-4xl font-bold tracking-tight">#{card.loyaltyCode}</p>
-          </div>
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-white/10 px-3.5 text-xs font-semibold text-[#FAF6F2] hover:bg-white/20 cursor-pointer"
-          >
-            <CopyCheckIcon size={16} />
-            <span>{copied ? 'Copiado' : 'Copiar'}</span>
-          </button>
-        </div>
+      <div
+        style={{ backgroundColor: config.surfaceDarkColor }}
+        className="mt-4 rounded-2xl p-5 text-[#FAF6F2]"
+      >
+        <p className="text-xs text-[#E8A85A]">Número de Fidelidade</p>
+        <p className="mt-0.5 text-4xl font-bold tracking-tight">#{card.loyaltyCode}</p>
         <p className="mt-2.5 text-xs text-[#E7D8C9]">{config.counterTagline}</p>
       </div>
 
@@ -96,13 +50,13 @@ export function LoyaltyCardView({ card, config, onResetSession }: LoyaltyCardVie
           <span>
             {card.pointsBalance} de {card.pointsRequired} pontos
           </span>
-          <span className="text-[#9A4707]">{card.progressPercent}%</span>
+          <span style={{ color: config.primaryColor }}>{card.progressPercent}%</span>
         </div>
 
         <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#EFE6DD]">
           <div
-            className="h-full rounded-full bg-[#B45309] transition-all duration-300"
-            style={{ width: `${card.progressPercent}%` }}
+            className="h-full rounded-full transition-all duration-300"
+            style={{ width: `${card.progressPercent}%`, backgroundColor: config.primaryColor }}
           />
         </div>
 
@@ -112,10 +66,9 @@ export function LoyaltyCardView({ card, config, onResetSession }: LoyaltyCardVie
             return (
               <div
                 key={idx}
+                style={active ? { borderColor: config.primaryColor, color: config.primaryColor } : undefined}
                 className={`flex h-10 items-center justify-center rounded-xl border ${
-                  active
-                    ? 'border-[#B45309] bg-[#FDF2E6] text-[#B45309]'
-                    : 'border-[#24160E]/10 bg-[#FAF6F2] text-[#C4B09D]'
+                  active ? 'bg-[#FDF2E6]' : 'border-[#24160E]/10 bg-[#FAF6F2] text-[#C4B09D]'
                 }`}
               >
                 <ChurrosStarIcon size={18} />
@@ -134,9 +87,7 @@ export function LoyaltyCardView({ card, config, onResetSession }: LoyaltyCardVie
 
       {card.recentLedger.length > 0 && (
         <div className="mt-4">
-          <h2 className="mb-2 text-sm font-semibold text-[#5E473A]">
-            Últimas movimentações
-          </h2>
+          <h2 className="mb-2 text-sm font-semibold text-[#5E473A]">Últimas movimentações</h2>
           <ul className="space-y-1.5">
             {card.recentLedger.slice(0, 4).map((entry) => (
               <li
@@ -160,36 +111,6 @@ export function LoyaltyCardView({ card, config, onResetSession }: LoyaltyCardVie
           </ul>
         </div>
       )}
-
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#24160E]/10 pt-3 text-xs">
-        <button
-          type="button"
-          disabled={busy}
-          onClick={handleExport}
-          className="min-h-[36px] font-semibold text-[#5E473A] underline hover:text-[#1F140E] cursor-pointer"
-        >
-          Baixar meus dados (JSON)
-        </button>
-
-        {!confirmDelete ? (
-          <button
-            type="button"
-            onClick={() => setConfirmDelete(true)}
-            className="min-h-[36px] font-semibold text-red-700 underline hover:text-red-900 cursor-pointer"
-          >
-            Excluir cadastro (LGPD)
-          </button>
-        ) : (
-          <button
-            type="button"
-            disabled={busy}
-            onClick={handleDeleteAccount}
-            className="min-h-[36px] rounded-lg bg-red-700 px-3 font-semibold text-white cursor-pointer"
-          >
-            Confirmar exclusão
-          </button>
-        )}
-      </div>
     </section>
   );
 }

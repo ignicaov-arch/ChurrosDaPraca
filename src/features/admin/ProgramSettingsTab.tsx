@@ -1,7 +1,9 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { adminApi, ApiError } from '../../shared/api/client';
+import { playTactileSuccess } from '../../shared/audio/appleTactileSound';
 import type { PublicProgramConfig } from '../../shared/types';
 import { SettingsRulesFields, type SettingsFormState } from './SettingsRulesFields';
+import { SettingsVisualFields } from './SettingsVisualFields';
 
 interface ProgramSettingsTabProps {
   config: PublicProgramConfig;
@@ -24,6 +26,10 @@ export function ProgramSettingsTab({ config, csrfToken, onUpdated }: ProgramSett
     reaisPerPointCents: config.reaisPerPointCents,
     maxPointsPerTx: config.maxPointsPerTx,
     allowPublicRegistration: config.allowPublicRegistration,
+    primaryColor: config.primaryColor,
+    surfaceDarkColor: config.surfaceDarkColor,
+    qrStepsText: config.qrStepsText,
+    qrPosterFooter: config.qrPosterFooter,
     dpoEmail: config.dpoEmail
   });
   const [saving, setSaving] = useState(false);
@@ -37,7 +43,8 @@ export function ProgramSettingsTab({ config, csrfToken, onUpdated }: ProgramSett
     try {
       const updated = await adminApi.updateSettings(form as unknown as Record<string, unknown>, csrfToken);
       onUpdated(updated);
-      setMsg({ type: 'ok', text: 'Configurações atualizadas e propagadas na borda!' });
+      playTactileSuccess();
+      setMsg({ type: 'ok', text: 'Configurações atualizadas em toda a loja.' });
     } catch (err) {
       setMsg({ type: 'err', text: err instanceof ApiError ? err.message : 'Erro ao salvar.' });
     } finally {
@@ -45,15 +52,21 @@ export function ProgramSettingsTab({ config, csrfToken, onUpdated }: ProgramSett
     }
   }
 
-  async function handleImageUpload(e: ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  async function handleUploadMedia(file: File, target: 'hero' | 'logo') {
     setUploading(true);
     setMsg(null);
     try {
-      const res = await adminApi.uploadHeroImage(file, csrfToken);
-      onUpdated({ ...config, heroImageKey: res.heroImageKey });
-      setMsg({ type: 'ok', text: 'Imagem de fundo atualizada no R2!' });
+      const res = await adminApi.uploadMedia(file, target, csrfToken);
+      onUpdated({
+        ...config,
+        heroImageKey: res.heroImageKey ?? config.heroImageKey,
+        logoImageKey: res.logoImageKey ?? config.logoImageKey
+      });
+      playTactileSuccess();
+      setMsg({
+        type: 'ok',
+        text: target === 'logo' ? 'Logo atualizada com sucesso.' : 'Imagem de fundo atualizada.'
+      });
     } catch (err) {
       setMsg({ type: 'err', text: err instanceof ApiError ? err.message : 'Erro no upload.' });
     } finally {
@@ -61,8 +74,20 @@ export function ProgramSettingsTab({ config, csrfToken, onUpdated }: ProgramSett
     }
   }
 
+  async function handleResetLogo() {
+    setUploading(true);
+    try {
+      await adminApi.resetLogo(csrfToken);
+      onUpdated({ ...config, logoImageKey: '' });
+      playTactileSuccess();
+      setMsg({ type: 'ok', text: 'Ícone padrão restaurado.' });
+    } finally {
+      setUploading(false);
+    }
+  }
+
   return (
-    <form onSubmit={handleSave} className="rounded-3xl bg-white p-5 border border-[#24160E]/10 space-y-5 sm:p-6">
+    <form onSubmit={handleSave} className="rounded-3xl bg-white p-4 border border-[#24160E]/10 space-y-5 sm:p-6">
       <SettingsRulesFields form={form} onChange={setForm} />
 
       <label className="flex items-center gap-2.5 text-sm font-medium cursor-pointer">
@@ -75,18 +100,14 @@ export function ProgramSettingsTab({ config, csrfToken, onUpdated }: ProgramSett
         <span>Permitir novos cadastros via QR Code</span>
       </label>
 
-      <div className="rounded-2xl bg-[#FAF6F2] p-4 border border-[#24160E]/10">
-        <label className="mb-1.5 block text-xs font-semibold text-[#4A3528]">
-          Trocar imagem de fundo (JPG, PNG ou WebP até 5 MB)
-        </label>
-        <input
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          disabled={uploading}
-          onChange={handleImageUpload}
-          className="block w-full text-base text-[#5E473A] file:mr-3 file:rounded-full file:border-0 file:bg-[#24160E] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white cursor-pointer"
-        />
-      </div>
+      <SettingsVisualFields
+        config={config}
+        form={form}
+        uploading={uploading}
+        onChange={setForm}
+        onUploadMedia={handleUploadMedia}
+        onResetLogo={handleResetLogo}
+      />
 
       {msg && (
         <p
@@ -104,7 +125,8 @@ export function ProgramSettingsTab({ config, csrfToken, onUpdated }: ProgramSett
       <button
         type="submit"
         disabled={saving}
-        className="min-h-[48px] rounded-full bg-[#B45309] px-8 text-sm font-semibold text-white hover:bg-[#92400E] disabled:opacity-60 cursor-pointer"
+        style={{ backgroundColor: form.primaryColor }}
+        className="min-h-[48px] rounded-full px-8 text-sm font-semibold text-white hover:opacity-95 disabled:opacity-60 cursor-pointer"
       >
         {saving ? 'Salvando...' : 'Salvar configurações'}
       </button>

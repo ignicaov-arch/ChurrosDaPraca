@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
-import { ChurrosStarIcon, DownloadIcon, PrinterIcon } from '../../shared/icons/ChurrosIcons';
+import { BrandMark } from '../../shared/BrandMark';
+import { DownloadIcon, PrinterIcon } from '../../shared/icons/ChurrosIcons';
 import type { PublicProgramConfig } from '../../shared/types';
 
 interface QrCounterTabProps {
@@ -16,7 +17,7 @@ export function QrCounterTab({ config }: QrCounterTabProps) {
       width: 720,
       margin: 2,
       errorCorrectionLevel: 'H',
-      color: { dark: '#24160E', light: '#FFFFFF' }
+      color: { dark: config.surfaceDarkColor, light: '#FFFFFF' }
     })
       .then(setQrDataUrl)
       .catch(() => {});
@@ -25,11 +26,11 @@ export function QrCounterTab({ config }: QrCounterTabProps) {
       type: 'svg',
       margin: 2,
       errorCorrectionLevel: 'H',
-      color: { dark: '#24160E', light: '#FFFFFF' }
+      color: { dark: config.surfaceDarkColor, light: '#FFFFFF' }
     })
       .then(setQrSvg)
       .catch(() => {});
-  }, [config.qrPublicUrl]);
+  }, [config.qrPublicUrl, config.surfaceDarkColor]);
 
   async function handleDownloadPosterPng() {
     const canvas = document.createElement('canvas');
@@ -38,7 +39,7 @@ export function QrCounterTab({ config }: QrCounterTabProps) {
     const ctx = canvas.getContext('2d');
     if (!ctx || !qrDataUrl) return;
 
-    ctx.fillStyle = '#24160E';
+    ctx.fillStyle = config.surfaceDarkColor;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     ctx.fillStyle = '#FAF6F2';
@@ -46,7 +47,7 @@ export function QrCounterTab({ config }: QrCounterTabProps) {
     ctx.roundRect(80, 80, 1440, 2080, 64);
     ctx.fill();
 
-    ctx.fillStyle = '#9A4707';
+    ctx.fillStyle = config.primaryColor;
     ctx.font = 'bold 42px Arial, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(config.subtitle, 800, 210);
@@ -59,7 +60,7 @@ export function QrCounterTab({ config }: QrCounterTabProps) {
     ctx.font = '44px Arial, sans-serif';
     ctx.fillText(`Junte ${config.pointsRequired} pontos e ganhe:`, 800, 420);
 
-    ctx.fillStyle = '#B45309';
+    ctx.fillStyle = config.primaryColor;
     ctx.font = 'bold 56px Arial, sans-serif';
     ctx.fillText(config.rewardTitle, 800, 500);
 
@@ -71,11 +72,15 @@ export function QrCounterTab({ config }: QrCounterTabProps) {
     ctx.drawImage(img, 360, 600, 880, 880);
 
     ctx.fillStyle = '#1F140E';
-    ctx.font = 'bold 44px Arial, sans-serif';
-    ctx.fillText('1. Aponte a câmera   2. Receba seu número   3. Pontue!', 800, 1620);
+    ctx.font = 'bold 40px Arial, sans-serif';
+    ctx.fillText(config.qrStepsText, 800, 1620);
 
     ctx.fillStyle = '#5E473A';
     ctx.font = '34px Arial, sans-serif';
+    ctx.fillText(config.qrPosterFooter, 800, 1740);
+
+    ctx.fillStyle = '#5E473A';
+    ctx.font = '32px Arial, sans-serif';
     ctx.fillText(config.qrPublicUrl, 800, 2040);
 
     const link = document.createElement('a');
@@ -96,12 +101,12 @@ export function QrCounterTab({ config }: QrCounterTabProps) {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <div className="no-print rounded-3xl bg-white p-6 border border-[#24160E]/10 space-y-4 lg:col-span-5">
+    <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="no-print min-w-0 rounded-3xl bg-white p-5 border border-[#24160E]/10 space-y-4 sm:p-6 lg:col-span-5">
         <h2 className="text-lg font-bold text-[#1F140E]">Placa QR Code do Balcão</h2>
         <p className="text-sm leading-relaxed text-[#5E473A]">
-          Este QR Code aponta sempre para o endereço oficial abaixo. Você pode mudar pontos,
-          prêmios ou a foto de fundo no painel sem precisar reimprimir a placa.
+          Este QR Code aponta sempre para o endereço oficial abaixo. Você pode mudar logo, cores,
+          pontos, prêmios ou a foto de fundo no painel sem precisar reimprimir a placa.
         </p>
         <div className="rounded-xl bg-[#FAF6F2] p-3 text-xs font-mono text-[#1F140E] border border-[#24160E]/10 break-all">
           {config.qrPublicUrl}
@@ -110,7 +115,8 @@ export function QrCounterTab({ config }: QrCounterTabProps) {
           <button
             type="button"
             onClick={() => window.print()}
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#24160E] px-5 text-sm font-semibold text-white hover:bg-[#3A2215] cursor-pointer"
+            style={{ backgroundColor: config.surfaceDarkColor }}
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold text-white hover:opacity-90 cursor-pointer"
           >
             <PrinterIcon size={18} />
             <span>Imprimir placa (A5 ou A4)</span>
@@ -118,7 +124,8 @@ export function QrCounterTab({ config }: QrCounterTabProps) {
           <button
             type="button"
             onClick={handleDownloadPosterPng}
-            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#B45309] px-5 text-sm font-semibold text-white hover:bg-[#92400E] cursor-pointer"
+            style={{ backgroundColor: config.primaryColor }}
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold text-white hover:opacity-95 cursor-pointer"
           >
             <DownloadIcon size={18} />
             <span>Baixar placa em alta resolução (PNG)</span>
@@ -133,21 +140,27 @@ export function QrCounterTab({ config }: QrCounterTabProps) {
         </div>
       </div>
 
-      <div className="print-only-poster flex justify-center lg:col-span-7">
-        <div className="w-full max-w-md rounded-[36px] bg-[#24160E] p-5 shadow-2xl">
+      <div className="print-only-poster flex min-w-0 justify-center lg:col-span-7">
+        <div
+          style={{ backgroundColor: config.surfaceDarkColor }}
+          className="w-full max-w-md rounded-[36px] p-5 shadow-2xl"
+        >
           <div className="rounded-[26px] bg-[#FAF6F2] p-6 text-center text-[#1F140E]">
-            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#24160E] text-[#E8A85A]">
-              <ChurrosStarIcon size={24} />
+            <div
+              style={{ backgroundColor: config.surfaceDarkColor }}
+              className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl text-[#E8A85A] overflow-hidden"
+            >
+              <BrandMark config={config} size={24} />
             </div>
-            <p className="text-sm font-semibold text-[#9A4707]">
+            <p style={{ color: config.primaryColor }} className="text-sm font-semibold">
               {config.subtitle}
             </p>
             <h3 className="mt-1 text-2xl font-bold">{config.brandName}</h3>
             <p className="mt-2 text-sm text-[#4A3528]">
               Junte <strong>{config.pointsRequired} pontos</strong> e ganhe{' '}
-              <strong className="text-[#9A4707]">{config.rewardTitle}</strong>
+              <strong style={{ color: config.primaryColor }}>{config.rewardTitle}</strong>
             </p>
-            <div className="mx-auto my-5 w-60 rounded-2xl bg-white p-3 border border-[#24160E]/10">
+            <div className="mx-auto my-5 w-full max-w-[240px] rounded-2xl bg-white p-3 border border-[#24160E]/10">
               {qrDataUrl && (
                 <img
                   src={qrDataUrl}
@@ -158,9 +171,8 @@ export function QrCounterTab({ config }: QrCounterTabProps) {
                 />
               )}
             </div>
-            <p className="text-xs font-semibold text-[#1F140E]">
-              1. Escaneie   2. Receba seu número   3. Acumule no balcão
-            </p>
+            <p className="text-xs font-semibold text-[#1F140E]">{config.qrStepsText}</p>
+            <p className="mt-1.5 text-[11px] text-[#5E473A]">{config.qrPosterFooter}</p>
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { escapeSqlLike, generateLoyaltyCode } from '../domain/loyalty.rules';
-import { maskBrPhone } from '../shared/formatters';
+import { formatBrPhoneInput, maskBrPhone } from '../shared/formatters';
 import type { AdminCustomerDto } from '../shared/types';
 
 export interface CustomerRow {
@@ -24,6 +24,7 @@ export function toAdminCustomerDto(row: CustomerRow): AdminCustomerDto {
     loyaltyCode: row.loyalty_code,
     name: row.name,
     phoneMasked: maskBrPhone(row.phone_e164),
+    phoneFormatted: formatBrPhoneInput(row.phone_e164),
     birthDayMonth: row.birth_day_month,
     pointsBalance: row.points_balance,
     lifetimePoints: row.lifetime_points,

@@ -17,6 +17,11 @@ CREATE TABLE IF NOT EXISTS program_settings (
   allow_public_registration INTEGER NOT NULL DEFAULT 1 CHECK (allow_public_registration IN (0, 1)),
   accent_theme TEXT NOT NULL DEFAULT 'burnt-amber',
   hero_image_key TEXT NOT NULL DEFAULT 'defaults/churros-hero.webp',
+  logo_image_key TEXT NOT NULL DEFAULT '',
+  primary_color TEXT NOT NULL DEFAULT '#B45309',
+  surface_dark_color TEXT NOT NULL DEFAULT '#24160E',
+  qr_steps_text TEXT NOT NULL DEFAULT '1. Escaneie   2. Receba seu número   3. Acumule no balcão',
+  qr_poster_footer TEXT NOT NULL DEFAULT 'Apresente seu número no balcão a cada compra.',
   dpo_email TEXT NOT NULL DEFAULT 'privacidade@churrosdapraca.com.br',
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );

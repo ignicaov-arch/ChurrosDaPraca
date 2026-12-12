@@ -70,24 +70,38 @@ publicRoutes.post('/customers/register', async (c) => {
   return runWithIdempotency(c, `pub:${ipHash}`, parsed.data, async () => {
     const existing = await findCustomerByPhoneHash(c.env.DB, phoneHash);
     if (existing) {
-      const token = await signSessionToken(
-        { sub: existing.id, role: 'member', jti: crypto.randomUUID(), epoch: 1 },
-        c.env.SESSION_SECRET,
-        2592000
-      );
-      setAuthCookie(c, memberCookieName(c.env), token, 2592000, 'Lax');
-      const card = await buildCustomerCardDto(c.env, existing, true);
-      return { status: 200, body: card as unknown as Record<string, unknown> };
+      return {
+        status: 409,
+        body: {
+          error:
+            'Este número de celular já possui cadastro. Use a aba "Já tenho cadastro" para ver seus pontos.'
+        }
+      };
     }
 
-    const created = await registerCustomerAtomic(c.env.DB, {
-      name: parsed.data.name,
-      phoneDigits,
-      phoneHash,
-      birthDayMonth: parsed.data.birthDayMonth || null,
-      welcomePoints: cfg.welcomePoints,
-      ipHash
-    });
+    let created: CustomerRow;
+    try {
+      created = await registerCustomerAtomic(c.env.DB, {
+        name: parsed.data.name,
+        phoneDigits,
+        phoneHash,
+        birthDayMonth: parsed.data.birthDayMonth || null,
+        welcomePoints: cfg.welcomePoints,
+        ipHash
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      if (msg.includes('phone_hash') || msg.includes('UNIQUE')) {
+        return {
+          status: 409,
+          body: {
+            error:
+              'Este número de celular já possui cadastro. Use a aba "Já tenho cadastro" para ver seus pontos.'
+          }
+        };
+      }
+      throw err;
+    }
 
     const token = await signSessionToken(
       { sub: created.id, role: 'member', jti: crypto.randomUUID(), epoch: 1 },

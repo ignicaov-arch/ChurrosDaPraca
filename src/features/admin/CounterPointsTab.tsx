@@ -37,12 +37,9 @@ export function CounterPointsTab({ config, csrfToken }: CounterPointsTabProps) {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-      <div className="rounded-3xl bg-white p-5 border border-[#24160E]/10 lg:col-span-5">
-        <label
-          htmlFor="counter-search"
-          className="mb-2 block text-sm font-semibold text-[#5E473A]"
-        >
+    <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-12">
+      <div className="min-w-0 rounded-3xl bg-white p-4 border border-[#24160E]/10 sm:p-5 lg:col-span-5">
+        <label htmlFor="counter-search" className="mb-2 block text-sm font-semibold text-[#5E473A]">
           Buscar cliente no balcão
         </label>
         <div className="relative mb-4">
@@ -63,19 +60,25 @@ export function CounterPointsTab({ config, csrfToken }: CounterPointsTabProps) {
               <button
                 type="button"
                 onClick={() => setSelected(c)}
-                className={`flex w-full items-center justify-between rounded-xl border p-3 text-left transition-colors cursor-pointer ${
+                className={`flex w-full items-center justify-between gap-2 rounded-xl border p-3 text-left transition-colors cursor-pointer ${
                   selected?.id === c.id
                     ? 'border-[#B45309] bg-[#FDF2E6]'
                     : 'border-[#24160E]/10 bg-[#FAF6F2] hover:bg-[#EFE6DD]'
                 }`}
               >
-                <div>
-                  <p className="text-sm font-bold text-[#1F140E]">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-bold text-[#1F140E]">
                     #{c.loyaltyCode} {c.name}
                   </p>
-                  <p className="text-xs text-[#5E473A]">{c.phoneMasked}</p>
+                  <p className="text-xs text-[#5E473A]">{c.phoneFormatted || c.phoneMasked}</p>
+                  <p className="text-[11px] text-[#7A6152]">
+                    Aniversário: {c.birthDayMonth || 'Não informado'}
+                  </p>
                 </div>
-                <span className="rounded-full bg-[#24160E] px-2.5 py-1 text-xs font-bold text-[#E8A85A]">
+                <span
+                  style={{ backgroundColor: config.surfaceDarkColor }}
+                  className="shrink-0 rounded-full px-2.5 py-1 text-xs font-bold text-[#E8A85A]"
+                >
                   {c.pointsBalance}/{config.pointsRequired}
                 </span>
               </button>
@@ -89,10 +92,10 @@ export function CounterPointsTab({ config, csrfToken }: CounterPointsTabProps) {
         </ul>
       </div>
 
-      <div className="rounded-3xl bg-white p-5 border border-[#24160E]/10 lg:col-span-7">
+      <div className="min-w-0 rounded-3xl bg-white p-4 border border-[#24160E]/10 sm:p-5 lg:col-span-7">
         {!selected ? (
-          <div className="flex h-full min-h-[280px] items-center justify-center text-center text-sm text-[#5E473A]">
-            Selecione um cliente na lista ao lado pelo #Número para pontuar ou resgatar.
+          <div className="flex h-full min-h-[260px] items-center justify-center text-center text-sm text-[#5E473A]">
+            Selecione um cliente na lista ao lado para pontuar ou resgatar.
           </div>
         ) : (
           <CustomerAwardPanel

@@ -1,14 +1,16 @@
 import type { ReactNode } from 'react';
-import { ChurrosStarIcon, ShieldLockIcon } from '../../shared/icons/ChurrosIcons';
+import { BrandMark } from '../../shared/BrandMark';
+import { ShieldLockIcon } from '../../shared/icons/ChurrosIcons';
 import type { PublicProgramConfig } from '../../shared/types';
 
 interface HeroBackdropProps {
   config: PublicProgramConfig;
+  isAdmin?: boolean;
   onNavigate: (path: string) => void;
   children: ReactNode;
 }
 
-export function HeroBackdrop({ config, onNavigate, children }: HeroBackdropProps) {
+export function HeroBackdrop({ config, isAdmin = false, onNavigate, children }: HeroBackdropProps) {
   const imageSrc = `/cupom/media/${config.heroImageKey}`;
 
   return (
@@ -39,18 +41,18 @@ export function HeroBackdrop({ config, onNavigate, children }: HeroBackdropProps
         }}
       />
 
-      <div className="relative z-10 mx-auto flex min-h-dvh max-w-7xl flex-col px-4 py-5 sm:px-6 lg:px-8">
-        <header className="no-print flex items-center justify-between gap-4">
+      <div className="relative z-10 mx-auto flex min-h-dvh max-w-7xl flex-col px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
+        <header className="no-print flex flex-wrap items-center justify-between gap-3">
           <a
             href="/cupom"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/cupom');
             }}
-            style={{ color: '#FAF6F2', textDecoration: 'none' }}
-            className="inline-flex items-center gap-3 rounded-full bg-[#24160E]/90 px-4 py-2 text-[#FAF6F2] border border-[#E8A85A]/30 cursor-pointer"
+            style={{ color: '#FAF6F2', textDecoration: 'none', backgroundColor: config.surfaceDarkColor }}
+            className="inline-flex items-center gap-3 rounded-full px-4 py-2 text-[#FAF6F2] border border-[#E8A85A]/30 cursor-pointer"
           >
-            <ChurrosStarIcon size={22} className="text-[#E8A85A]" />
+            <BrandMark config={config} size={22} />
             <span className="text-sm font-semibold tracking-tight sm:text-base">
               {config.brandName}
             </span>
@@ -75,8 +77,8 @@ export function HeroBackdrop({ config, onNavigate, children }: HeroBackdropProps
                 onNavigate('/adminchurros');
               }}
               aria-label="Acessar painel administrativo"
-              style={{ color: '#FAF6F2', textDecoration: 'none' }}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#24160E]/90 px-4 text-xs font-medium text-[#FAF6F2] border border-white/15 hover:bg-[#3A2215] transition-colors cursor-pointer sm:text-sm"
+              style={{ color: '#FAF6F2', textDecoration: 'none', backgroundColor: config.surfaceDarkColor }}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-xs font-medium text-[#FAF6F2] border border-white/15 hover:opacity-90 transition-opacity cursor-pointer sm:text-sm"
             >
               <ShieldLockIcon size={16} className="text-[#E8A85A]" />
               <span>Admin</span>
@@ -84,7 +86,13 @@ export function HeroBackdrop({ config, onNavigate, children }: HeroBackdropProps
           </nav>
         </header>
 
-        <main className="flex flex-1 items-center justify-center py-8 sm:py-12">{children}</main>
+        <main
+          className={`flex flex-1 justify-center py-6 sm:py-8 ${
+            isAdmin ? 'items-start' : 'items-center'
+          }`}
+        >
+          {children}
+        </main>
       </div>
     </div>
   );
