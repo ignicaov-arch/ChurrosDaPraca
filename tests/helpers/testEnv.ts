@@ -97,7 +97,7 @@ export function createTestEnv(): { env: WorkerEnv; sqlite: DatabaseSync } {
     DB: createD1Adapter(sqlite),
     LOYALTY_KV: createKvAdapter(),
     MEDIA_BUCKET: createR2Adapter(),
-    APP_PUBLIC_URL: 'https://cupom-fidelidade.test',
+    APP_PUBLIC_URL: 'https://cupom-fidelidade.test/cupom',
     APP_ENVIRONMENT: 'test',
     ADMIN_ACCESS_TOKEN: '99999999999',
     SESSION_SECRET: 'test-session-secret-0123456789abcdef0123456789abcdef',

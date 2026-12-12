@@ -56,10 +56,10 @@ export default function AdminShell({ config, onConfigUpdated, onNavigate }: Admi
   }
 
   const tabs: Array<{ id: AdminTab; label: string }> = [
-    { id: 'counter', label: 'Balcão (#Número)' },
+    { id: 'counter', label: 'Balcão' },
     { id: 'customers', label: 'Clientes' },
-    { id: 'settings', label: 'Programa & Visual' },
-    { id: 'qrcode', label: 'QR Code Balcão' },
+    { id: 'settings', label: 'Regras e visual' },
+    { id: 'qrcode', label: 'Placa QR Code' },
     { id: 'security', label: 'Segurança' }
   ];
 
@@ -71,9 +71,9 @@ export default function AdminShell({ config, onConfigUpdated, onNavigate }: Admi
             <ChurrosStarIcon size={20} />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-[#1F140E]">Super Admin · {config.brandName}</h1>
+            <h1 className="text-lg font-bold text-[#1F140E]">Painel Administrativo</h1>
             <p className="text-xs text-[#5E473A]">
-              Meta atual: {config.pointsRequired} pts = {config.rewardTitle}
+              {config.brandName} ({config.pointsRequired} pontos valem {config.rewardTitle})
             </p>
           </div>
         </div>

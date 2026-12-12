@@ -122,7 +122,7 @@ export async function registerCustomerAtomic(
         db
           .prepare(
             `INSERT INTO point_ledger (id, customer_id, delta_points, balance_after, purchase_cents, kind, note, actor, created_at)
-             VALUES (?, ?, ?, ?, NULL, 'welcome', 'Bônus de boas-vindas', 'system', ?)`
+             VALUES (?, ?, ?, ?, NULL, 'welcome', 'Pontos iniciais de cadastro', 'system', ?)`
           )
           .bind(crypto.randomUUID(), id, params.welcomePoints, params.welcomePoints, now)
       );

@@ -77,7 +77,7 @@ export function ProgramSettingsTab({ config, csrfToken, onUpdated }: ProgramSett
 
       <div className="rounded-2xl bg-[#FAF6F2] p-4 border border-[#24160E]/10">
         <label className="mb-1.5 block text-xs font-semibold text-[#4A3528]">
-          Trocar imagem de fundo (R2 Storage · JPG, PNG ou WebP até 5 MB)
+          Trocar imagem de fundo (JPG, PNG ou WebP até 5 MB)
         </label>
         <input
           type="file"

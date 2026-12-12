@@ -230,5 +230,32 @@ describe('Contratos de Borda HTTP, CORS, Magic Bytes & Formatadores', () => {
       env
     );
     expect(missingMedia.status).toBe(404);
+
+    const subpathCfg = await app.fetch(
+      new Request('https://cupom-fidelidade.test/cupom/api/public/config'),
+      env
+    );
+    expect(subpathCfg.status).toBe(200);
+    const subpathJson = (await subpathCfg.json()) as { qrPublicUrl: string };
+    expect(subpathJson.qrPublicUrl).toBe('https://cupom-fidelidade.test/cupom?balcao=1');
+
+    const subpathEnv = await app.fetch(
+      new Request('https://cupom-fidelidade.test/cupom/.env'),
+      env
+    );
+    expect(subpathEnv.status).toBe(404);
+
+    const adminSubpathEnv = await app.fetch(
+      new Request('https://cupom-fidelidade.test/adminchurros/.env'),
+      env
+    );
+    expect(adminSubpathEnv.status).toBe(404);
+
+    const wwwRedirect = await app.fetch(
+      new Request('https://www.igshub.com.br/cupom?balcao=1'),
+      env
+    );
+    expect(wwwRedirect.status).toBe(301);
+    expect(wwwRedirect.headers.get('location')).toBe('https://igshub.com.br/cupom?balcao=1');
   });
 });

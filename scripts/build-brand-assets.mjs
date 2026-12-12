@@ -3,8 +3,8 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const ROOT = process.cwd();
-const PUB = path.join(ROOT, 'public');
-const SRC_HERO = process.argv[2] || path.join(PUB, 'images', 'churros-hero.webp');
+const PUB_CUPOM = path.join(ROOT, 'public', 'cupom');
+const SRC_HERO = process.argv[2] || path.join(PUB_CUPOM, 'images', 'churros-hero.webp');
 
 function buildIconSvg(size, safeRatio) {
   const pad = Math.round(size * ((1 - safeRatio) / 2));
@@ -48,28 +48,28 @@ function buildIcoFromPng(pngBuf, size) {
 }
 
 async function main() {
-  fs.mkdirSync(path.join(PUB, 'images'), { recursive: true });
+  fs.mkdirSync(path.join(PUB_CUPOM, 'images'), { recursive: true });
 
-  await sharp(SRC_HERO)
-    .resize(1920, 1080, { fit: 'cover' })
-    .webp({ quality: 82 })
-    .toFile(path.join(PUB, 'images', 'churros-hero.webp'));
+  const heroOut = path.join(PUB_CUPOM, 'images', 'churros-hero.webp');
+  if (path.resolve(SRC_HERO) !== path.resolve(heroOut)) {
+    await sharp(SRC_HERO).resize(1920, 1080, { fit: 'cover' }).webp({ quality: 82 }).toFile(heroOut);
+  }
 
   const ogOverlay = Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-      <rect width="1200" height="630" fill="rgba(20,11,6,0.62)"/>
+      <rect width="1200" height="630" fill="rgba(20,11,6,0.58)"/>
       <rect x="330" y="95" width="540" height="440" rx="36" fill="rgba(36,22,14,0.92)" stroke="#E8A85A" stroke-width="3"/>
-      <text x="600" y="265" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#FAF6F2">CHURROS DA PRACA</text>
-      <text x="600" y="330" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="600" fill="#E8A85A">Clube de Fidelidade QR</text>
-      <text x="600" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#E7D8C9">Escaneie no balcao e ganhe pontos</text>
+      <text x="600" y="255" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700" fill="#FAF6F2">CHURROS DA PRAÇA</text>
+      <text x="600" y="325" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="600" fill="#E8A85A">Clube de Fidelidade</text>
+      <text x="600" y="395" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#EFE2D8">Escaneie no balcão e ganhe pontos</text>
     </svg>`
   );
 
-  await sharp(SRC_HERO)
+  await sharp(heroOut)
     .resize(1200, 630, { fit: 'cover' })
     .composite([{ input: ogOverlay, top: 0, left: 0 }])
-    .jpeg({ quality: 84 })
-    .toFile(path.join(PUB, 'og-image.jpg'));
+    .jpeg({ quality: 86 })
+    .toFile(path.join(PUB_CUPOM, 'og-image.jpg'));
 
   const targets = [
     { file: 'favicon-16x16.png', size: 16, ratio: 0.78 },
@@ -85,12 +85,12 @@ async function main() {
     await sharp(buildIconSvg(t.size, t.ratio))
       .png({ compressionLevel: 9 })
       .flatten({ background: '#24160E' })
-      .toFile(path.join(PUB, t.file));
+      .toFile(path.join(PUB_CUPOM, t.file));
   }
 
-  const png32 = fs.readFileSync(path.join(PUB, 'favicon-32x32.png'));
-  fs.writeFileSync(path.join(PUB, 'favicon.ico'), buildIcoFromPng(png32, 32));
-  console.log('Brand assets generated successfully.');
+  const png32 = fs.readFileSync(path.join(PUB_CUPOM, 'favicon-32x32.png'));
+  fs.writeFileSync(path.join(PUB_CUPOM, 'favicon.ico'), buildIcoFromPng(png32, 32));
+  console.log('Brand assets generated in public/cupom/.');
 }
 
 main().catch((err) => {

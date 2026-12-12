@@ -87,7 +87,7 @@ export function CustomerAwardPanel({
         </div>
       </div>
 
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {[1, 2, 3, 5].map((pts) => (
           <button
             key={pts}
@@ -96,7 +96,7 @@ export function CustomerAwardPanel({
             onClick={() => handleAward(pts)}
             className="min-h-[48px] rounded-xl bg-[#B45309] text-sm font-bold text-white hover:bg-[#92400E] disabled:opacity-60 cursor-pointer"
           >
-            +{pts} pt{pts > 1 ? 's' : ''}
+            +{pts} {pts === 1 ? 'ponto' : 'pontos'}
           </button>
         ))}
       </div>
@@ -119,7 +119,7 @@ export function CustomerAwardPanel({
               mode === 'purchase_value' ? 'bg-[#24160E] text-white' : 'bg-white text-[#5E473A]'
             }`}
           >
-            Por valor ({formatBrlCents(config.reaisPerPointCents)} = 1 pt)
+            Por valor ({formatBrlCents(config.reaisPerPointCents)} = 1 ponto)
           </button>
         </div>
 
@@ -129,7 +129,7 @@ export function CustomerAwardPanel({
               type="number"
               value={customPoints}
               onChange={(e) => setCustomPoints(e.target.value)}
-              placeholder="Qtd pontos (ex: 4 ou -1)"
+              placeholder="Quantidade (ex.: 4 ou -1)"
               className="min-h-[48px] rounded-xl border border-[#24160E]/20 bg-white px-3 text-base"
             />
           ) : (
@@ -138,7 +138,7 @@ export function CustomerAwardPanel({
               inputMode="decimal"
               value={purchaseReais}
               onChange={(e) => setPurchaseReais(e.target.value)}
-              placeholder="Valor R$ (ex: 35,00)"
+              placeholder="Valor em reais (ex.: 35,00)"
               className="min-h-[48px] rounded-xl border border-[#24160E]/20 bg-white px-3 text-base"
             />
           )}
@@ -146,7 +146,7 @@ export function CustomerAwardPanel({
             type="text"
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="Obs. opcional"
+            placeholder="Observação opcional"
             className="min-h-[48px] rounded-xl border border-[#24160E]/20 bg-white px-3 text-base"
           />
           <button
@@ -169,7 +169,7 @@ export function CustomerAwardPanel({
         <GiftStampIcon size={18} />
         <span>
           {customer.pointsBalance >= config.pointsRequired
-            ? `Resgatar: ${config.rewardTitle} (-${config.pointsRequired} pts)`
+            ? `Resgatar ${config.rewardTitle} (${config.pointsRequired} pontos)`
             : `Faltam ${config.pointsRequired - customer.pointsBalance} pontos para o resgate`}
         </span>
       </button>

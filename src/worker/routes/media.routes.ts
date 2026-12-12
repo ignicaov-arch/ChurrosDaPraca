@@ -7,7 +7,7 @@ const mediaRoutes = new Hono<{ Bindings: WorkerEnv }>();
 
 mediaRoutes.get('/*', async (c) => {
   const fullPath = new URL(c.req.url).pathname;
-  const rawKey = fullPath.replace(/^\/media\//, '');
+  const rawKey = fullPath.replace(/^\/(?:cupom\/)?media\//, '');
   const safeKey = validateMediaKey(rawKey);
   if (!safeKey) {
     return c.json({ error: 'Recurso inválido.' }, 400);
@@ -26,7 +26,7 @@ mediaRoutes.get('/*', async (c) => {
   }
 
   if (safeKey === 'defaults/churros-hero.webp' && c.env.ASSETS) {
-    const fallbackUrl = new URL('/images/churros-hero.webp', c.req.url);
+    const fallbackUrl = new URL('/cupom/images/churros-hero.webp', c.req.url);
     return c.env.ASSETS.fetch(new Request(fallbackUrl.toString()));
   }
 

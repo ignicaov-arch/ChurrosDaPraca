@@ -41,7 +41,7 @@ export function CounterPointsTab({ config, csrfToken }: CounterPointsTabProps) {
       <div className="rounded-3xl bg-white p-5 border border-[#24160E]/10 lg:col-span-5">
         <label
           htmlFor="counter-search"
-          className="mb-2 block text-xs font-semibold uppercase tracking-wider text-[#5E473A]"
+          className="mb-2 block text-sm font-semibold text-[#5E473A]"
         >
           Buscar cliente no balcão
         </label>
@@ -52,7 +52,7 @@ export function CounterPointsTab({ config, csrfToken }: CounterPointsTabProps) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Digite #3421, nome ou WhatsApp"
+            placeholder="Digite o número, nome ou WhatsApp"
             className="min-h-[48px] w-full rounded-xl border border-[#24160E]/20 bg-[#FAF6F2] pl-10 pr-3.5 text-base text-[#1F140E]"
           />
         </div>
@@ -71,7 +71,7 @@ export function CounterPointsTab({ config, csrfToken }: CounterPointsTabProps) {
               >
                 <div>
                   <p className="text-sm font-bold text-[#1F140E]">
-                    #{c.loyaltyCode} · {c.name}
+                    #{c.loyaltyCode} {c.name}
                   </p>
                   <p className="text-xs text-[#5E473A]">{c.phoneMasked}</p>
                 </div>

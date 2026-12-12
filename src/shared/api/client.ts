@@ -7,6 +7,8 @@ import type {
   PublicProgramConfig
 } from '../types';
 
+const API_BASE = '/cupom/api';
+
 export class ApiError extends Error {
   constructor(
     public readonly status: number,
@@ -39,51 +41,51 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 export const publicApi = {
-  getConfig: () => requestJson<PublicProgramConfig>('/api/public/config'),
-  getMe: () => requestJson<CustomerCardDto>('/api/customers/me'),
+  getConfig: () => requestJson<PublicProgramConfig>(`${API_BASE}/public/config`),
+  getMe: () => requestJson<CustomerCardDto>(`${API_BASE}/customers/me`),
   register: (payload: Record<string, unknown>) =>
-    requestJson<CustomerCardDto>('/api/customers/register', {
+    requestJson<CustomerCardDto>(`${API_BASE}/customers/register`, {
       method: 'POST',
       headers: { 'Idempotency-Key': crypto.randomUUID() },
       body: JSON.stringify(payload)
     }),
   lookup: (payload: Record<string, unknown>) =>
-    requestJson<CustomerCardDto>('/api/customers/lookup', {
+    requestJson<CustomerCardDto>(`${API_BASE}/customers/lookup`, {
       method: 'POST',
       body: JSON.stringify(payload)
     }),
-  logout: () => requestJson<{ ok: boolean }>('/api/customers/me/logout', { method: 'POST' }),
-  exportMe: () => requestJson<Record<string, unknown>>('/api/customers/me/export'),
-  deleteMe: () => requestJson<{ anonymized: boolean }>('/api/customers/me', { method: 'DELETE' })
+  logout: () => requestJson<{ ok: boolean }>(`${API_BASE}/customers/me/logout`, { method: 'POST' }),
+  exportMe: () => requestJson<Record<string, unknown>>(`${API_BASE}/customers/me/export`),
+  deleteMe: () => requestJson<{ anonymized: boolean }>(`${API_BASE}/customers/me`, { method: 'DELETE' })
 };
 
 export const adminApi = {
   login: (token: string) =>
-    requestJson<{ authenticated: boolean; csrfToken: string }>('/api/admin/login', {
+    requestJson<{ authenticated: boolean; csrfToken: string }>(`${API_BASE}/admin/login`, {
       method: 'POST',
       body: JSON.stringify({ token })
     }),
-  me: () => requestJson<{ authenticated: boolean; csrfToken: string }>('/api/admin/me'),
+  me: () => requestJson<{ authenticated: boolean; csrfToken: string }>(`${API_BASE}/admin/me`),
   logout: (csrf: string) =>
-    requestJson<{ ok: boolean }>('/api/admin/logout', {
+    requestJson<{ ok: boolean }>(`${API_BASE}/admin/logout`, {
       method: 'POST',
       headers: { 'X-CSRF-Token': csrf }
     }),
   revokeAll: (csrf: string) =>
-    requestJson<{ revoked: boolean }>('/api/admin/sessions/revoke-all', {
+    requestJson<{ revoked: boolean }>(`${API_BASE}/admin/sessions/revoke-all`, {
       method: 'POST',
       headers: { 'X-CSRF-Token': csrf }
     }),
-  getOverview: () => requestJson<AdminOverviewDto>('/api/admin/overview'),
+  getOverview: () => requestJson<AdminOverviewDto>(`${API_BASE}/admin/overview`),
   getCustomers: (search: string, filter: 'all' | 'ready') =>
     requestJson<{ customers: AdminCustomerDto[]; pointsRequired: number }>(
-      `/api/admin/customers?search=${encodeURIComponent(search)}&filter=${filter}&limit=30`
+      `${API_BASE}/admin/customers?search=${encodeURIComponent(search)}&filter=${filter}&limit=30`
     ),
   getCustomerDetail: (id: string) =>
-    requestJson<AdminCustomerDetailDto>(`/api/admin/customers/${encodeURIComponent(id)}`),
+    requestJson<AdminCustomerDetailDto>(`${API_BASE}/admin/customers/${encodeURIComponent(id)}`),
   awardPoints: (id: string, payload: Record<string, unknown>, csrf: string) =>
     requestJson<{ pointsBalance: number; lifetimePoints: number }>(
-      `/api/admin/customers/${encodeURIComponent(id)}/points`,
+      `${API_BASE}/admin/customers/${encodeURIComponent(id)}/points`,
       {
         method: 'POST',
         headers: { 'X-CSRF-Token': csrf, 'Idempotency-Key': crypto.randomUUID() },
@@ -92,16 +94,16 @@ export const adminApi = {
     ),
   redeemReward: (id: string, note: string, csrf: string) =>
     requestJson<{ receiptCode: string; pointsBalance: number }>(
-      `/api/admin/customers/${encodeURIComponent(id)}/redeem`,
+      `${API_BASE}/admin/customers/${encodeURIComponent(id)}/redeem`,
       {
         method: 'POST',
         headers: { 'X-CSRF-Token': csrf, 'Idempotency-Key': crypto.randomUUID() },
         body: JSON.stringify({ note })
       }
     ),
-  getSettings: () => requestJson<PublicProgramConfig>('/api/admin/settings'),
+  getSettings: () => requestJson<PublicProgramConfig>(`${API_BASE}/admin/settings`),
   updateSettings: (payload: Record<string, unknown>, csrf: string) =>
-    requestJson<PublicProgramConfig>('/api/admin/settings', {
+    requestJson<PublicProgramConfig>(`${API_BASE}/admin/settings`, {
       method: 'PUT',
       headers: { 'X-CSRF-Token': csrf },
       body: JSON.stringify(payload)
@@ -109,11 +111,11 @@ export const adminApi = {
   uploadHeroImage: (file: File, csrf: string) => {
     const fd = new FormData();
     fd.append('file', file);
-    return requestJson<{ heroImageKey: string; mime: string }>('/api/admin/media/upload', {
+    return requestJson<{ heroImageKey: string; mime: string }>(`${API_BASE}/admin/media/upload`, {
       method: 'POST',
       headers: { 'X-CSRF-Token': csrf },
       body: fd
     });
   },
-  getAuditLogs: () => requestJson<{ logs: AuditLogDto[] }>('/api/admin/audit-logs')
+  getAuditLogs: () => requestJson<{ logs: AuditLogDto[] }>(`${API_BASE}/admin/audit-logs`)
 };

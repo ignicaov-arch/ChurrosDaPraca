@@ -49,7 +49,7 @@ export function QrCounterTab({ config }: QrCounterTabProps) {
     ctx.fillStyle = '#9A4707';
     ctx.font = 'bold 42px Arial, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(config.subtitle.toUpperCase(), 800, 210);
+    ctx.fillText(config.subtitle, 800, 210);
 
     ctx.fillStyle = '#1F140E';
     ctx.font = 'bold 84px Arial, sans-serif';
@@ -71,8 +71,8 @@ export function QrCounterTab({ config }: QrCounterTabProps) {
     ctx.drawImage(img, 360, 600, 880, 880);
 
     ctx.fillStyle = '#1F140E';
-    ctx.font = 'bold 46px Arial, sans-serif';
-    ctx.fillText('1. Aponte a câmera  ·  2. Gere seu #Número  ·  3. Pontue!', 800, 1620);
+    ctx.font = 'bold 44px Arial, sans-serif';
+    ctx.fillText('1. Aponte a câmera   2. Receba seu número   3. Pontue!', 800, 1620);
 
     ctx.fillStyle = '#5E473A';
     ctx.font = '34px Arial, sans-serif';
@@ -113,7 +113,7 @@ export function QrCounterTab({ config }: QrCounterTabProps) {
             className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#24160E] px-5 text-sm font-semibold text-white hover:bg-[#3A2215] cursor-pointer"
           >
             <PrinterIcon size={18} />
-            <span>Imprimir Placa (A5 / A4)</span>
+            <span>Imprimir placa (A5 ou A4)</span>
           </button>
           <button
             type="button"
@@ -121,14 +121,14 @@ export function QrCounterTab({ config }: QrCounterTabProps) {
             className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#B45309] px-5 text-sm font-semibold text-white hover:bg-[#92400E] cursor-pointer"
           >
             <DownloadIcon size={18} />
-            <span>Baixar Placa PNG (Alta Resolução)</span>
+            <span>Baixar placa em alta resolução (PNG)</span>
           </button>
           <button
             type="button"
             onClick={handleDownloadSvg}
             className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#24160E]/20 px-5 text-xs font-semibold text-[#1F140E] hover:bg-[#FAF6F2] cursor-pointer"
           >
-            <span>Baixar QR Code SVG (Gráfica)</span>
+            <span>Baixar QR Code vetorial (SVG)</span>
           </button>
         </div>
       </div>
@@ -139,7 +139,7 @@ export function QrCounterTab({ config }: QrCounterTabProps) {
             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#24160E] text-[#E8A85A]">
               <ChurrosStarIcon size={24} />
             </div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[#9A4707]">
+            <p className="text-sm font-semibold text-[#9A4707]">
               {config.subtitle}
             </p>
             <h3 className="mt-1 text-2xl font-bold">{config.brandName}</h3>
@@ -159,7 +159,7 @@ export function QrCounterTab({ config }: QrCounterTabProps) {
               )}
             </div>
             <p className="text-xs font-semibold text-[#1F140E]">
-              1. Escaneie · 2. Receba seu #Número · 3. Acumule no balcão
+              1. Escaneie   2. Receba seu número   3. Acumule no balcão
             </p>
           </div>
         </div>

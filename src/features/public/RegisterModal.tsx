@@ -55,7 +55,7 @@ export function RegisterModal({ config, onSuccess, onNavigate }: RegisterModalPr
     <section className="w-full max-w-md rounded-[32px] bg-[#FAF6F2] p-6 text-[#1F140E] shadow-2xl border border-[#E8A85A]/30">
       <div className="mb-5 flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#9A4707]">
+          <p className="text-sm font-medium text-[#9A4707]">
             {config.subtitle}
           </p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#1F140E] text-balance">
@@ -76,7 +76,7 @@ export function RegisterModal({ config, onSuccess, onNavigate }: RegisterModalPr
         </div>
         <p className="mt-1 text-xs leading-relaxed text-[#5E473A]">
           {config.welcomePoints > 0
-            ? `Ganhe ${config.welcomePoints} ponto${config.welcomePoints > 1 ? 's' : ''} de boas-vindas ao criar seu #Número.`
+            ? `Ganhe ${config.welcomePoints} ponto${config.welcomePoints > 1 ? 's' : ''} inicial${config.welcomePoints > 1 ? 'is' : ''} ao criar seu cadastro.`
             : config.rewardDescription}
         </p>
       </div>
@@ -92,7 +92,7 @@ export function RegisterModal({ config, onSuccess, onNavigate }: RegisterModalPr
             tab === 'register' ? 'bg-[#24160E] text-[#FAF6F2]' : 'text-[#5E473A] hover:text-[#1F140E]'
           }`}
         >
-          Quero meu #Número
+          Quero meu número
         </button>
         <button
           type="button"

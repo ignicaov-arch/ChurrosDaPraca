@@ -1,12 +1,12 @@
--- Schema inicial: Churros da Praça — Sistema de Fidelidade via QR Code
+-- Schema inicial: Churros da Praça (Sistema de Fidelidade via QR Code)
 
 CREATE TABLE IF NOT EXISTS program_settings (
   id INTEGER PRIMARY KEY CHECK (id = 1),
   brand_name TEXT NOT NULL DEFAULT 'Churros da Praça',
-  subtitle TEXT NOT NULL DEFAULT 'Clube de Fidelidade Artesanal',
-  modal_headline TEXT NOT NULL DEFAULT 'Ganhe seu número de fidelidade na hora',
-  modal_cta_text TEXT NOT NULL DEFAULT 'Gerar meu #Número agora',
-  counter_tagline TEXT NOT NULL DEFAULT 'Informe seu #Número no balcão a cada pedido.',
+  subtitle TEXT NOT NULL DEFAULT 'Clube de Fidelidade',
+  modal_headline TEXT NOT NULL DEFAULT 'Receba seu número de fidelidade na hora',
+  modal_cta_text TEXT NOT NULL DEFAULT 'Gerar meu número agora',
+  counter_tagline TEXT NOT NULL DEFAULT 'Informe seu número no balcão a cada pedido.',
   points_required INTEGER NOT NULL DEFAULT 10 CHECK (points_required BETWEEN 1 AND 500),
   reward_title TEXT NOT NULL DEFAULT '1 Churros Gourmet Grátis',
   reward_description TEXT NOT NULL DEFAULT 'Válido para qualquer sabor tradicional ou especial no balcão.',

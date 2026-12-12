@@ -4,13 +4,24 @@ main = "src/worker/index.ts"
 compatibility_date = "2026-04-01"
 compatibility_flags = ["nodejs_compat"]
 
+routes = [
+  { pattern = "igshub.com.br/cupom", zone_name = "igshub.com.br" },
+  { pattern = "igshub.com.br/cupom/*", zone_name = "igshub.com.br" },
+  { pattern = "www.igshub.com.br/cupom", zone_name = "igshub.com.br" },
+  { pattern = "www.igshub.com.br/cupom/*", zone_name = "igshub.com.br" },
+  { pattern = "igshub.com.br/adminchurros", zone_name = "igshub.com.br" },
+  { pattern = "igshub.com.br/adminchurros/*", zone_name = "igshub.com.br" },
+  { pattern = "www.igshub.com.br/adminchurros", zone_name = "igshub.com.br" },
+  { pattern = "www.igshub.com.br/adminchurros/*", zone_name = "igshub.com.br" }
+]
+
 [assets]
 directory = "./dist"
 binding = "ASSETS"
 run_worker_first = true
 
 [vars]
-APP_PUBLIC_URL = "https://cupom-fidelidade.ignicaov.workers.dev"
+APP_PUBLIC_URL = "https://igshub.com.br/cupom"
 APP_ENVIRONMENT = "production"
 
 [[d1_databases]]

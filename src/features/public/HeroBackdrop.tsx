@@ -9,7 +9,7 @@ interface HeroBackdropProps {
 }
 
 export function HeroBackdrop({ config, onNavigate, children }: HeroBackdropProps) {
-  const imageSrc = `/media/${config.heroImageKey}`;
+  const imageSrc = `/cupom/media/${config.heroImageKey}`;
 
   return (
     <div className="relative min-h-dvh w-full overflow-x-hidden bg-[#180d07]">
@@ -19,7 +19,7 @@ export function HeroBackdrop({ config, onNavigate, children }: HeroBackdropProps
           const el = e.currentTarget;
           if (!el.dataset.fallback) {
             el.dataset.fallback = '1';
-            el.src = '/images/churros-hero.webp';
+            el.src = '/cupom/images/churros-hero.webp';
           }
         }}
         alt={config.brandName}
@@ -42,10 +42,10 @@ export function HeroBackdrop({ config, onNavigate, children }: HeroBackdropProps
       <div className="relative z-10 mx-auto flex min-h-dvh max-w-7xl flex-col px-4 py-5 sm:px-6 lg:px-8">
         <header className="no-print flex items-center justify-between gap-4">
           <a
-            href="/"
+            href="/cupom"
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('/');
+              onNavigate('/cupom');
             }}
             style={{ color: '#FAF6F2', textDecoration: 'none' }}
             className="inline-flex items-center gap-3 rounded-full bg-[#24160E]/90 px-4 py-2 text-[#FAF6F2] border border-[#E8A85A]/30 cursor-pointer"
@@ -58,10 +58,10 @@ export function HeroBackdrop({ config, onNavigate, children }: HeroBackdropProps
 
           <nav className="flex items-center gap-2">
             <a
-              href="/privacidade"
+              href="/cupom/privacidade"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('/privacidade');
+                onNavigate('/cupom/privacidade');
               }}
               style={{ color: '#FAF6F2', textDecoration: 'none' }}
               className="inline-flex min-h-[44px] items-center rounded-full px-3.5 text-xs font-medium text-[#FAF6F2]/90 hover:bg-white/10 transition-colors cursor-pointer sm:text-sm"
@@ -69,10 +69,10 @@ export function HeroBackdrop({ config, onNavigate, children }: HeroBackdropProps
               Privacidade
             </a>
             <a
-              href="/admin"
+              href="/adminchurros"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('/admin');
+                onNavigate('/adminchurros');
               }}
               aria-label="Acessar painel administrativo"
               style={{ color: '#FAF6F2', textDecoration: 'none' }}

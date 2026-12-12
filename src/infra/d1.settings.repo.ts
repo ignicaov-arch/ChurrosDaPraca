@@ -38,7 +38,7 @@ function mapSettingsRow(row: SettingsRow, publicBaseUrl: string): PublicProgramC
     accentTheme: row.accent_theme,
     heroImageKey: row.hero_image_key,
     dpoEmail: row.dpo_email,
-    qrPublicUrl: `${base}/?balcao=1`
+    qrPublicUrl: `${base}?balcao=1`
   };
 }
 

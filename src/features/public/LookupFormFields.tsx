@@ -44,7 +44,7 @@ export function LookupFormFields({
               : 'border-[#24160E]/15 bg-white text-[#5E473A]'
           }`}
         >
-          Por #Número
+          Por número
         </button>
       </div>
 
@@ -68,7 +68,7 @@ export function LookupFormFields({
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label htmlFor="look-code" className="mb-1 block text-xs font-semibold text-[#4A3528]">
-              #Número
+              Número de fidelidade
             </label>
             <input
               id="look-code"

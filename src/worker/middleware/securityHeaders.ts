@@ -52,11 +52,16 @@ export const securityHeadersMiddleware: MiddlewareHandler<{ Bindings: WorkerEnv 
   h.set('Content-Security-Policy', CSP_VALUE);
 
   const reqPath = new URL(c.req.url).pathname;
-  if (reqPath.startsWith('/api/')) {
+  if (reqPath.startsWith('/api/') || reqPath.startsWith('/cupom/api/')) {
     h.set('Cache-Control', 'private, no-store');
     h.set('Cross-Origin-Resource-Policy', 'same-origin');
   }
-  if (reqPath.startsWith('/admin') || reqPath.startsWith('/api/admin')) {
+  if (
+    reqPath.startsWith('/admin') ||
+    reqPath.startsWith('/adminchurros') ||
+    reqPath.startsWith('/api/admin') ||
+    reqPath.startsWith('/cupom/api/admin')
+  ) {
     h.set('X-Robots-Tag', 'noindex, nofollow');
   }
   if (origin && allowedOrigin && origin === allowedOrigin) {

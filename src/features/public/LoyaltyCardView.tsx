@@ -59,7 +59,7 @@ export function LoyaltyCardView({ card, config, onResetSession }: LoyaltyCardVie
     <section className="w-full max-w-md rounded-[32px] bg-[#FAF6F2] p-6 text-[#1F140E] shadow-2xl border border-[#E8A85A]/30">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#9A4707]">
+          <p className="text-sm font-medium text-[#9A4707]">
             {card.alreadyRegistered ? 'Seu cartão ativo' : 'Cadastro concluído'}
           </p>
           <h1 className="text-xl font-semibold text-[#1F140E]">{card.maskedName}</h1>
@@ -134,7 +134,7 @@ export function LoyaltyCardView({ card, config, onResetSession }: LoyaltyCardVie
 
       {card.recentLedger.length > 0 && (
         <div className="mt-4">
-          <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#5E473A]">
+          <h2 className="mb-2 text-sm font-semibold text-[#5E473A]">
             Últimas movimentações
           </h2>
           <ul className="space-y-1.5">
@@ -152,7 +152,8 @@ export function LoyaltyCardView({ card, config, onResetSession }: LoyaltyCardVie
                     entry.deltaPoints >= 0 ? 'text-emerald-700' : 'text-[#9A4707]'
                   }`}
                 >
-                  {entry.deltaPoints >= 0 ? `+${entry.deltaPoints}` : entry.deltaPoints} pts
+                  {entry.deltaPoints >= 0 ? `+${entry.deltaPoints}` : entry.deltaPoints}{' '}
+                  {Math.abs(entry.deltaPoints) === 1 ? 'ponto' : 'pontos'}
                 </span>
               </li>
             ))}

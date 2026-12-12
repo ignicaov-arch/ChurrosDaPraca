@@ -40,7 +40,7 @@ export function CustomersTab() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Filtrar por #Número ou nome"
+            placeholder="Filtrar por número ou nome"
             className="min-h-[44px] rounded-xl border border-[#24160E]/20 bg-[#FAF6F2] px-3.5 text-base"
           />
           <select
@@ -55,7 +55,7 @@ export function CustomersTab() {
         </div>
 
         <a
-          href="/api/admin/customers/export.csv"
+          href="/cupom/api/admin/customers/export.csv"
           className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#24160E] px-4 text-xs font-semibold text-white hover:bg-[#3A2215] cursor-pointer"
         >
           <DownloadIcon size={16} />
@@ -66,7 +66,7 @@ export function CustomersTab() {
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-[#24160E]/10 text-xs uppercase text-[#5E473A]">
+            <tr className="border-b border-[#24160E]/10 text-xs font-semibold text-[#5E473A]">
               <th className="py-2.5 pr-3">Código</th>
               <th className="py-2.5 pr-3">Cliente</th>
               <th className="py-2.5 pr-3">WhatsApp</th>
@@ -104,7 +104,7 @@ export function CustomersTab() {
         <div className="rounded-2xl bg-[#FAF6F2] p-4 border border-[#24160E]/15">
           <div className="mb-2 flex items-center justify-between">
             <h3 className="text-sm font-bold">
-              Extrato #{detail.loyaltyCode} · {detail.name}
+              Extrato de {detail.name} (#{detail.loyaltyCode})
             </h3>
             <button
               type="button"
@@ -121,7 +121,8 @@ export function CustomersTab() {
                   {l.note} ({formatDatePtBr(l.createdAt)})
                 </span>
                 <span className="font-bold">
-                  {l.deltaPoints >= 0 ? `+${l.deltaPoints}` : l.deltaPoints} pts
+                  {l.deltaPoints >= 0 ? `+${l.deltaPoints}` : l.deltaPoints}{' '}
+                  {Math.abs(l.deltaPoints) === 1 ? 'ponto' : 'pontos'}
                 </span>
               </li>
             ))}

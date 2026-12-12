@@ -39,10 +39,10 @@ export function AdminLoginGate({ onAuthenticated, onNavigate }: AdminLoginGatePr
           <ShieldLockIcon size={24} />
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#9A4707]">
-            Acesso Restrito
+          <p className="text-sm font-medium text-[#9A4707]">
+            Acesso restrito
           </p>
-          <h1 className="text-xl font-semibold text-[#1F140E]">Painel Super Admin</h1>
+          <h1 className="text-xl font-semibold text-[#1F140E]">Painel Administrativo</h1>
         </div>
       </div>
 
@@ -88,7 +88,7 @@ export function AdminLoginGate({ onAuthenticated, onNavigate }: AdminLoginGatePr
 
         <button
           type="button"
-          onClick={() => onNavigate('/')}
+          onClick={() => onNavigate('/cupom')}
           className="min-h-[44px] w-full text-xs font-semibold text-[#5E473A] hover:text-[#1F140E] cursor-pointer"
         >
           Voltar para a tela do cliente

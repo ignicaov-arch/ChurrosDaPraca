@@ -9,10 +9,10 @@ const AdminShell = lazy(() => import('./features/admin/AdminShell'));
 
 const DEFAULT_CONFIG: PublicProgramConfig = {
   brandName: 'Churros da Praça',
-  subtitle: 'Clube de Fidelidade Artesanal',
-  modalHeadline: 'Ganhe seu número de fidelidade na hora',
-  modalCtaText: 'Gerar meu #Número agora',
-  counterTagline: 'Informe seu #Número no balcão a cada pedido.',
+  subtitle: 'Clube de Fidelidade',
+  modalHeadline: 'Receba seu número de fidelidade na hora',
+  modalCtaText: 'Gerar meu número agora',
+  counterTagline: 'Informe seu número no balcão a cada pedido.',
   pointsRequired: 10,
   rewardTitle: '1 Churros Gourmet Grátis',
   rewardDescription: 'Válido para qualquer sabor tradicional ou especial no balcão.',
@@ -24,7 +24,7 @@ const DEFAULT_CONFIG: PublicProgramConfig = {
   accentTheme: 'burnt-amber',
   heroImageKey: 'defaults/churros-hero.webp',
   dpoEmail: 'privacidade@churrosdapraca.com.br',
-  qrPublicUrl: 'https://cupom-fidelidade.ignicaov.workers.dev/?balcao=1'
+  qrPublicUrl: 'https://igshub.com.br/cupom?balcao=1'
 };
 
 export function App() {
@@ -45,9 +45,12 @@ export function App() {
     }
   }
 
+  const isAdmin = path === '/adminchurros' || path === '/adminchurros/' || path === '/admin';
+  const isPrivacy = path === '/cupom/privacidade' || path === '/privacidade';
+
   return (
     <HeroBackdrop config={config} onNavigate={navigate}>
-      {path === '/admin' ? (
+      {isAdmin ? (
         <Suspense
           fallback={
             <div className="rounded-3xl bg-[#FAF6F2] p-8 text-sm font-medium text-[#5E473A]">
@@ -57,7 +60,7 @@ export function App() {
         >
           <AdminShell config={config} onConfigUpdated={setConfig} onNavigate={navigate} />
         </Suspense>
-      ) : path === '/privacidade' ? (
+      ) : isPrivacy ? (
         <PrivacyPage config={config} onNavigate={navigate} />
       ) : (
         <PublicLoyaltyPage config={config} onNavigate={navigate} />

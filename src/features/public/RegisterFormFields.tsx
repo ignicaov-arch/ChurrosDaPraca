@@ -98,10 +98,10 @@ export function RegisterFormFields({
         <span>
           Concordo em usar meu nome e WhatsApp para o programa de fidelidade conforme a{' '}
           <a
-            href="/privacidade"
+            href="/cupom/privacidade"
             onClick={(e) => {
               e.preventDefault();
-              onNavigate('/privacidade');
+              onNavigate('/cupom/privacidade');
             }}
             className="font-semibold underline text-[#9A4707]"
           >

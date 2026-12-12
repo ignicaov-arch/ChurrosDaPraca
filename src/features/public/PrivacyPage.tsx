@@ -12,7 +12,7 @@ export function PrivacyPage({ config, onNavigate }: PrivacyPageProps) {
         <h1 className="text-2xl font-semibold tracking-tight">Política de Privacidade (LGPD)</h1>
         <button
           type="button"
-          onClick={() => onNavigate('/')}
+          onClick={() => onNavigate('/cupom')}
           className="min-h-[44px] rounded-full bg-[#24160E] px-4 text-xs font-semibold text-[#FAF6F2] cursor-pointer"
         >
           Voltar ao cartão
@@ -22,8 +22,8 @@ export function PrivacyPage({ config, onNavigate }: PrivacyPageProps) {
       <div className="space-y-4 text-sm leading-relaxed text-[#4A3528]">
         <p>
           O programa de fidelidade <strong>{config.brandName}</strong> coleta apenas o mínimo
-          necessário para identificar seu cartão digital (#Número): seu nome, telefone WhatsApp e,
-          opcionalmente, dia e mês de aniversário.
+          necessário para identificar o seu cartão digital: seu nome, número de WhatsApp e,
+          opcionalmente, o dia e mês de aniversário.
         </p>
         <p>
           <strong>Finalidade exclusiva:</strong> contabilizar pontos das suas compras no balcão e
@@ -35,7 +35,7 @@ export function PrivacyPage({ config, onNavigate }: PrivacyPageProps) {
           anonimização imediata do cadastro.
         </p>
         <p>
-          <strong>Encarregado de Dados (DPO):</strong> para dúvidas ou solicitações adicionais,
+          <strong>Encarregado de dados (DPO):</strong> para dúvidas ou solicitações adicionais,
           escreva para <span className="font-semibold text-[#1F140E]">{config.dpoEmail}</span>.
         </p>
       </div>

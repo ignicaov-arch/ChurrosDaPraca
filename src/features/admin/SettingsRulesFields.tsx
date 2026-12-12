@@ -24,7 +24,7 @@ export function SettingsRulesFields({ form, onChange }: SettingsRulesFieldsProps
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       <div>
-        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Nome da Marca</label>
+        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Nome da loja</label>
         <input
           type="text"
           required
@@ -44,7 +44,7 @@ export function SettingsRulesFields({ form, onChange }: SettingsRulesFieldsProps
         />
       </div>
       <div className="sm:col-span-2">
-        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Título do Modal QR</label>
+        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Título da tela de cadastro</label>
         <input
           type="text"
           required
@@ -54,7 +54,7 @@ export function SettingsRulesFields({ form, onChange }: SettingsRulesFieldsProps
         />
       </div>
       <div>
-        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Texto do Botão Principal</label>
+        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Texto do botão principal</label>
         <input
           type="text"
           required
@@ -64,7 +64,7 @@ export function SettingsRulesFields({ form, onChange }: SettingsRulesFieldsProps
         />
       </div>
       <div>
-        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Frase no Cartão</label>
+        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Orientação no cartão</label>
         <input
           type="text"
           required
@@ -74,7 +74,7 @@ export function SettingsRulesFields({ form, onChange }: SettingsRulesFieldsProps
         />
       </div>
       <div>
-        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Prêmio / Bônus</label>
+        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Prêmio do programa</label>
         <input
           type="text"
           required
@@ -84,7 +84,7 @@ export function SettingsRulesFields({ form, onChange }: SettingsRulesFieldsProps
         />
       </div>
       <div>
-        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Descrição do Prêmio</label>
+        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Descrição do prêmio</label>
         <input
           type="text"
           required
@@ -94,7 +94,7 @@ export function SettingsRulesFields({ form, onChange }: SettingsRulesFieldsProps
         />
       </div>
       <div>
-        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Pontos para Ganhar</label>
+        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Pontos necessários para resgate</label>
         <input
           type="number"
           min={1}
@@ -105,7 +105,7 @@ export function SettingsRulesFields({ form, onChange }: SettingsRulesFieldsProps
         />
       </div>
       <div>
-        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Pontos de Boas-Vindas</label>
+        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Pontos iniciais no cadastro</label>
         <input
           type="number"
           min={0}
@@ -116,7 +116,7 @@ export function SettingsRulesFields({ form, onChange }: SettingsRulesFieldsProps
         />
       </div>
       <div>
-        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Centavos por Ponto (R$ 10 = 1000)</label>
+        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">Valor por ponto em centavos (R$ 10,00 = 1000)</label>
         <input
           type="number"
           min={100}
@@ -128,7 +128,7 @@ export function SettingsRulesFields({ form, onChange }: SettingsRulesFieldsProps
         />
       </div>
       <div>
-        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">E-mail DPO (LGPD)</label>
+        <label className="mb-1 block text-xs font-semibold text-[#4A3528]">E-mail de privacidade (LGPD)</label>
         <input
           type="email"
           required
